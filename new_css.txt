@@ -1,0 +1,331 @@
+# Ultra-Premium Aesthetic Design System with 3D Animations
+st.markdown("""
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+    @keyframes popIn3D {
+        0% { opacity: 0; transform: perspective(1200px) translateZ(-80px) translateY(20px) rotateX(6deg); }
+        100% { opacity: 1; transform: perspective(1200px) translateZ(0) translateY(0) rotateX(0); }
+    }
+    @keyframes float3D {
+        0%, 100% { transform: translateY(0) rotateX(0) rotateY(0); }
+        50% { transform: translateY(-8px) rotateX(2deg) rotateY(-1deg); }
+    }
+    @keyframes auroraShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes borderGlow {
+        0%, 100% { border-color: rgba(0,240,255,0.15); box-shadow: 0 0 20px rgba(0,240,255,0.05); }
+        50% { border-color: rgba(139,92,246,0.25); box-shadow: 0 0 30px rgba(139,92,246,0.1); }
+    }
+    @keyframes pulseCore {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(0,240,255,0.5), 0 0 80px rgba(139,92,246,0.3); }
+        50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(0,240,255,0.7), 0 0 100px rgba(139,92,246,0.5); }
+    }
+    @keyframes spinOrbit { 100% { transform: rotate(360deg); } }
+    @keyframes spinOrbitReverse { 100% { transform: rotate(-360deg); } }
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+    @keyframes titleFloat {
+        0%, 100% { transform: translateY(0) rotateX(0); }
+        50% { transform: translateY(-5px) rotateX(3deg); }
+    }
+    @keyframes gridScroll {
+        from { background-position: 0 0, 0 0; }
+        to { background-position: 0 50px, 50px 0; }
+    }
+    @keyframes dividerSweep {
+        from { background-position: -200% 0; }
+        to { background-position: 200% 0; }
+    }
+    @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════ BASE ═══════════════ */
+    .stApp {
+        background: #050816 !important;
+        color: #e2e8f0;
+        font-family: 'Inter', -apple-system, sans-serif;
+    }
+    .stApp::before {
+        content: "";
+        position: fixed; inset: 0; z-index: 0;
+        background:
+            radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,240,255,0.06) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 50% at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 55%),
+            radial-gradient(ellipse 70% 40% at 50% 90%, rgba(236,72,153,0.04) 0%, transparent 50%);
+        pointer-events: none;
+        animation: auroraShift 20s ease-in-out infinite;
+        background-size: 200% 200%;
+    }
+    .block-container { overflow-x: hidden !important; max-width: 100vw !important; }
+    .stApp > header, .stApp .main, [data-testid="stSidebar"] { position: relative; z-index: 2; }
+
+    /* ═══════════════ PERSPECTIVE GRID FLOOR ═══════════════ */
+    .grid-scene {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        overflow: hidden; perspective: 800px; perspective-origin: 50% 30%;
+    }
+    .grid-scene .floor {
+        position: absolute; left: 50%; bottom: -50vh;
+        width: 250vw; height: 160vh; margin-left: -125vw;
+        background-image:
+            linear-gradient(rgba(0,240,255,0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(139,92,246,0.08) 1px, transparent 1px);
+        background-size: 50px 50px;
+        transform: rotateX(70deg);
+        animation: gridScroll 20s linear infinite;
+        mask-image: radial-gradient(ellipse at center top, #000 20%, transparent 70%);
+        -webkit-mask-image: radial-gradient(ellipse at center top, #000 20%, transparent 70%);
+        opacity: 0.6;
+    }
+
+    /* ═══════════════ TYPOGRAPHY ═══════════════ */
+    .portal-title {
+        font-family: 'Space Grotesk', sans-serif;
+        background: linear-gradient(135deg, #00f0ff 0%, #8b5cf6 40%, #ec4899 80%, #f59e0b 100%);
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+        font-size: 2.8rem;
+        letter-spacing: -0.04rem;
+        margin-bottom: 0.3rem;
+        animation: titleFloat 6s ease-in-out infinite, auroraShift 8s ease infinite;
+        transform-style: preserve-3d;
+        text-shadow: 0 4px 30px rgba(0,240,255,0.3);
+    }
+
+    /* ═══════════════ GLASS CARDS ═══════════════ */
+    .glass-card {
+        background: linear-gradient(135deg, rgba(15,23,42,0.7) 0%, rgba(10,15,30,0.8) 100%);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 16px;
+        padding: 1.6rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: popIn3D 0.7s ease-out forwards, borderGlow 6s ease-in-out infinite;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .glass-card::before {
+        content: "";
+        position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+        animation: shimmer 8s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .glass-card:hover {
+        border-color: rgba(0,240,255,0.2);
+        transform: perspective(1200px) rotateX(2deg) rotateY(-2deg) translateY(-4px) translateZ(8px);
+        box-shadow: 0 20px 50px -15px rgba(0,240,255,0.15), 0 10px 30px -10px rgba(139,92,246,0.12), inset 0 1px 1px rgba(255,255,255,0.08);
+    }
+
+    /* ═══════════════ STAT CARDS (replacing hex) ═══════════════ */
+    .hex-card {
+        position: relative;
+        width: 180px; height: 100px;
+        background: linear-gradient(135deg, rgba(15,23,42,0.8), rgba(10,15,30,0.9));
+        border: 1px solid rgba(0,240,255,0.12);
+        border-radius: 16px;
+        display: flex; justify-content: center; align-items: center;
+        margin: 0.6rem;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-style: preserve-3d;
+        animation: popIn3D 0.6s ease-out forwards, borderGlow 5s ease-in-out infinite;
+        overflow: hidden;
+        clip-path: none;
+    }
+    .hex-card::before {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(135deg, rgba(0,240,255,0.05), transparent 60%);
+        border-radius: 16px; z-index: 0;
+    }
+    .hex-card:hover {
+        transform: translateY(-8px) scale(1.05);
+        border-color: rgba(0,240,255,0.35);
+        box-shadow: 0 15px 40px -10px rgba(0,240,255,0.2);
+    }
+    .hex-content { position: relative; z-index: 2; text-align: center; padding: 0.8rem; }
+    .hex-title {
+        display: block; font-size: 0.6rem; font-weight: 700; color: #64748b;
+        letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3rem;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+    .hex-val {
+        display: block; font-size: 1.6rem; font-weight: 800;
+        background: linear-gradient(135deg, #00f0ff, #8b5cf6);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ═══════════════ METRIC BADGES ═══════════════ */
+    .metric-badge {
+        display: inline-block; padding: 0.4em 0.8em; font-size: 0.8em;
+        font-weight: 700; color: #fff; border-radius: 30px; margin-right: 0.4rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .badge-primary { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+    .badge-success { background: linear-gradient(135deg, #10b981, #059669); }
+    .badge-warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .badge-danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+    /* ═══════════════ SIDEBAR ═══════════════ */
+    div[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, rgba(5,8,22,0.95) 0%, rgba(10,15,35,0.95) 100%) !important;
+        backdrop-filter: blur(20px);
+        border-right: 1px solid rgba(0,240,255,0.06) !important;
+    }
+    div[data-testid="stRadio"] > div {
+        background: rgba(15,23,42,0.3) !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(255,255,255,0.04) !important;
+        padding: 0.6rem !important;
+    }
+    div[data-testid="stRadio"] label {
+        background: rgba(255,255,255,0.02) !important;
+        border: 1px solid rgba(255,255,255,0.04) !important;
+        border-radius: 10px !important;
+        padding: 0.7rem 1.2rem !important;
+        margin-bottom: 0.4rem !important;
+        transition: all 0.3s ease !important;
+        cursor: pointer !important;
+        color: #64748b !important;
+        font-weight: 500 !important;
+        font-family: 'Inter', sans-serif !important;
+    }
+    div[data-testid="stRadio"] label:hover {
+        background: rgba(0,240,255,0.04) !important;
+        border-color: rgba(0,240,255,0.2) !important;
+        color: #e2e8f0 !important;
+        transform: translateX(4px) !important;
+    }
+    div[data-testid="stRadio"] label[data-checked="true"] {
+        background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(139,92,246,0.08)) !important;
+        border-color: rgba(0,240,255,0.3) !important;
+        color: #f1f5f9 !important;
+        box-shadow: 0 2px 12px rgba(0,240,255,0.12) !important;
+    }
+    div[data-testid="stRadio"] label > div:first-of-type { display: none !important; }
+    div[data-testid="stRadio"] label [data-testid="stMarkdownContainer"] { margin-left: 0 !important; font-size: 0.95rem !important; }
+    div[data-testid="stRadio"] label { padding: 0.7rem 1.3rem !important; margin-left: 0 !important; }
+
+    /* ═══════════════ BUTTONS ═══════════════ */
+    .stButton>button {
+        background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(139,92,246,0.08)) !important;
+        color: #e2e8f0 !important;
+        border: 1px solid rgba(0,240,255,0.2) !important;
+        border-radius: 10px !important;
+        padding: 0.6rem 2rem !important;
+        font-weight: 600 !important;
+        font-family: 'Space Grotesk', sans-serif !important;
+        letter-spacing: 0.05em !important;
+        transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1) !important;
+        transform-style: preserve-3d;
+        position: relative;
+    }
+    .stButton>button:hover {
+        background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(139,92,246,0.15)) !important;
+        border-color: rgba(0,240,255,0.4) !important;
+        transform: translateY(-2px) scale(1.02) !important;
+        box-shadow: 0 8px 25px rgba(0,240,255,0.15), 0 4px 15px rgba(139,92,246,0.1) !important;
+    }
+    .stButton>button:active {
+        transform: translateY(1px) scale(0.98) !important;
+    }
+
+    /* ═══════════════ TABS ═══════════════ */
+    button[data-baseweb="tab"] {
+        background: rgba(15,23,42,0.4) !important;
+        border: 1px solid rgba(255,255,255,0.04) !important;
+        border-radius: 10px !important;
+        padding: 0.5rem 1.5rem !important;
+        margin-right: 0.5rem !important;
+        transition: all 0.3s ease !important;
+        color: #64748b !important;
+        font-weight: 500 !important;
+        font-family: 'Inter', sans-serif !important;
+    }
+    button[data-baseweb="tab"]:hover {
+        color: #e2e8f0 !important;
+        border-color: rgba(0,240,255,0.2) !important;
+        background: rgba(0,240,255,0.04) !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        background: linear-gradient(135deg, rgba(0,240,255,0.1), rgba(139,92,246,0.1)) !important;
+        border-color: rgba(0,240,255,0.3) !important;
+        color: #f1f5f9 !important;
+        box-shadow: 0 4px 15px rgba(0,240,255,0.12) !important;
+        font-weight: 600 !important;
+    }
+
+    /* ═══════════════ SELECTS ═══════════════ */
+    div[data-baseweb="select"] {
+        background: rgba(15,23,42,0.5) !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(255,255,255,0.06) !important;
+        transition: all 0.3s ease !important;
+    }
+    div[data-baseweb="select"]:hover {
+        border-color: rgba(0,240,255,0.25) !important;
+        box-shadow: 0 0 12px rgba(0,240,255,0.08) !important;
+    }
+    div[data-baseweb="select"] div { color: #e2e8f0 !important; }
+
+    /* ═══════════════ DIVIDER ═══════════════ */
+    .glow-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(0,240,255,0.3), rgba(139,92,246,0.3), transparent);
+        background-size: 200% 100%;
+        margin: 1.5rem 0;
+        animation: dividerSweep 6s linear infinite;
+    }
+
+    /* ═══════════════ PLANET/ORB ═══════════════ */
+    .planet-container {
+        position: relative; width: 200px; height: 200px;
+        display: flex; justify-content: center; align-items: center; margin: 0 auto;
+    }
+    .planet-core {
+        position: absolute; width: 100px; height: 100px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #00f0ff 0%, #8b5cf6 50%, #1e1b4b 100%);
+        box-shadow: 0 0 40px rgba(0,240,255,0.5), 0 0 80px rgba(139,92,246,0.3), inset -8px -8px 20px rgba(0,0,0,0.5);
+        animation: pulseCore 4s infinite ease-in-out;
+    }
+    .orbit { position: absolute; border: 1px solid rgba(0,240,255,0.12); border-radius: 50%; }
+    .orbit-1 { width: 150px; height: 150px; animation: spinOrbit 12s linear infinite; }
+    .orbit-2 { width: 190px; height: 190px; animation: spinOrbitReverse 20s linear infinite; border-color: rgba(139,92,246,0.12); }
+
+    /* ═══════════════ DATAFRAMES ═══════════════ */
+    [data-testid="stDataFrame"] {
+        border: 1px solid rgba(255,255,255,0.04) !important;
+        border-radius: 12px !important;
+        overflow: hidden;
+    }
+
+    /* ═══════════════ WELCOME SVG ═══════════════ */
+    #welcome-svg {
+        animation: float3D 8s ease-in-out infinite;
+        transform-style: preserve-3d;
+    }
+
+    /* ═══════════════ REDUCED MOTION ═══════════════ */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; }
+    }
+</style>
+
+<!-- 3D Perspective Grid Floor -->
+<div class="grid-scene" aria-hidden="true"><div class="floor"></div></div>
+
+<!-- Three.js Container -->
+<div id="threejs-container" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;"></div>
+""", unsafe_allow_html=True)
